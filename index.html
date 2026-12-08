@@ -151,7 +151,7 @@ footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 2
   .table-scroll{border-color:CanvasText}
 }
 /* mc:layer */
-/* Akari Therapeutics: editorial-asymmetric, drenched crimson, oversized-type hero, photo-led.
+/* Akari Therapeutics: editorial-asymmetric, committed crimson (white-led, crimson as accent), oversized-type hero, photo-led.
    Signature: "the splice" (#splice). Introns are drawn as the Akari A peak. */
 :root{--crimson:var(--accent-ink);--crimson-d:var(--accent-ink-d);--on-red:oklch(0.95 0.02 25.7);--on-red-mid:oklch(0.9 0.035 25.7);--muted-d:oklch(0.84 0.02 25.7)}
 body{font-size:17px}
@@ -168,53 +168,61 @@ sup.fn a:hover{text-decoration:underline}
 .ruled li::before{position:absolute;left:0;top:15px;content:counter(r,decimal-leading-zero);font:500 .74rem/1.9 var(--mono);color:var(--accent-ink);letter-spacing:.06em}
 .ruled b{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:.95rem}
 
-/* ---------- hero: the type is the hero ---------- */
-.sec-crimson{background-color:var(--crimson);color:var(--on-red)}
-.hero{padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,80px)}
-.hero .eyebrow{color:var(--on-red)}
-.hero .eyebrow::before{background:#fff}
-.hero h1{color:#fff;font-size:clamp(2.6rem,7.7vw,6.9rem);line-height:.98;letter-spacing:-.035em;font-weight:600;max-width:none}
-.h1-em{font-weight:400;font-style:normal;color:var(--accent-lt)}
+/* ---------- hero: the type is the hero, on white stock; crimson only as the accent ---------- */
+.hero{padding:clamp(44px,5vw,76px) 0 clamp(52px,5.4vw,80px)}
+.hero h1{color:var(--ink);font-size:clamp(2.6rem,6.9vw,6.2rem);line-height:.98;letter-spacing:-.035em;font-weight:600;max-width:none}
+.h1-em{font-weight:400;font-style:normal;color:var(--crimson)}
 .hero-strand{margin:clamp(22px,3vw,34px) 0 clamp(26px,3.4vw,40px);max-width:100%}
 .hero-strand svg{width:100%;height:auto;overflow:visible}
-.hs-line{stroke:oklch(1 0 0/.35);stroke-width:2;fill:none}
-.hs-ex rect{fill:oklch(1 0 0/.9)}
-.hs-pk path{stroke:var(--accent-lt);stroke-width:3;fill:none;stroke-linejoin:round}
-.hs-dot{fill:#fff;offset-path:path('M0 30 H210 L270 4 L330 30 H540 L600 4 L660 30 H870 L930 4 L990 30 H1140');offset-distance:58%;offset-rotate:0deg}
+.hs-line{stroke:oklch(0.26 0.01 25.7/.2);stroke-width:2;fill:none}
+.hs-ex rect{fill:var(--ink)}
+.hs-pk path{stroke:var(--crimson);stroke-width:3;fill:none;stroke-linejoin:round}
+.hs-dot{fill:var(--crimson);offset-path:path('M0 30 H210 L270 4 L330 30 H540 L600 4 L660 30 H870 L930 4 L990 30 H1140');offset-distance:58%;offset-rotate:0deg}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px 56px;align-items:end}
-.hero .lead{color:var(--on-red);font-size:clamp(1.1rem,1.6vw,1.32rem);max-width:56ch}
+.hero .lead{color:var(--text);font-size:clamp(1.1rem,1.6vw,1.32rem);max-width:56ch}
 .sec-dark sup.fn a{color:var(--accent-lt)}
-.hero sup.fn a{color:var(--on-red)}
 .field sup.fn a{color:var(--on-red-mid)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-.proofs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(40px,5vw,64px)}
-.proofs li{border-top:2px solid oklch(1 0 0/.5);padding-top:16px;display:grid;gap:6px}
-.proofs b{font:600 clamp(1.5rem,2.6vw,2.15rem)/1.05 var(--serif);color:#fff;letter-spacing:-.02em}
-.proofs span{font-size:.95rem;line-height:1.5;color:var(--on-red);max-width:32ch}
+.proofs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(40px,4.6vw,60px)}
+.proofs li{border-top:2px solid var(--crimson);padding-top:16px;display:grid;gap:6px}
+.proofs b{font:600 clamp(1.5rem,2.6vw,2.15rem)/1.05 var(--serif);color:var(--ink);letter-spacing:-.02em}
+.proofs span{font-size:.95rem;line-height:1.5;color:var(--text-mid);max-width:34ch}
 
 /* ---------- full-bleed splits (mass side per band) ---------- */
 .split-band{padding:0!important}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(88vh,800px)}
+:root{--edge:max(22px,calc(50vw - 570px));--inset:clamp(36px,4.4vw,72px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(76vh,720px)}
+.split.split-57{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+/* payload: the split line sits at 7/12 of the .wrap column, so the plate widens and the text keeps one measure at every desktop width */
+.split.split-plate{grid-template-columns:calc(var(--edge) + min(1140px,100vw - 44px) * 7 / 12) minmax(0,1fr)}
 .half{position:relative;margin:0;min-width:0}
 .half.text{display:flex;align-items:center}
-.half-in{max-width:560px;padding:clamp(56px,7vw,96px) clamp(22px,4.4vw,64px)}
-.split .half.text:last-child .half-in{margin-right:auto}
-.split .half.text:first-child .half-in{margin-left:auto}
+/* half content aligns to the .wrap column: the outer padding is the page edge, the inner padding the gutter */
+.half-in{width:100%;padding:clamp(64px,7vw,104px) var(--inset)}
+.split .half.text:last-child .half-in{padding-right:var(--edge)}
+.split .half.text:first-child .half-in{padding-left:var(--edge)}
+.half.field .half-in{padding-left:var(--edge)}
 .half.photo{background-color:var(--deep)}
 .half.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .half figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;font:400 .74rem/1.5 var(--mono);color:#fff;background:linear-gradient(to top,oklch(0.18 0.04 25.7/.86),oklch(0.18 0.04 25.7/0))}
 .half figcaption sup.fn a{color:var(--accent-lt)}
 .half.plate{background:#fff;display:flex;align-items:center;justify-content:center;padding:clamp(40px,5vw,72px) clamp(22px,4vw,56px) 96px;border-right:1px solid var(--line)}
-.half.plate img{position:absolute;top:clamp(32px,4vw,56px);left:clamp(22px,3vw,44px);width:calc(100% - 2 * clamp(22px,3vw,44px));height:calc(100% - clamp(32px,4vw,56px) - 84px);object-fit:contain}
-.half.plate figcaption{color:var(--text-mid);background:none;padding:0 clamp(22px,3vw,44px) 26px}
+.half.plate img{position:absolute;top:clamp(32px,4vw,56px);left:var(--inset);width:calc(100% - var(--inset) - var(--edge));height:calc(100% - clamp(32px,4vw,56px) - 84px);object-fit:contain}
+.half.plate figcaption{color:var(--text-mid);background:none;padding:0 var(--edge) 26px var(--inset)}
 .half.plate figcaption sup.fn a{color:var(--accent-ink)}
 .half.portrait img{object-position:50% 28%}
 /* Payload: the wide schematic and its four annotations stack in one white plate, so the column height matches the text. */
-.half.plate-stack{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,5.5vw,80px) clamp(22px,4vw,56px)}
+.half.plate-stack{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,6vw,88px) var(--inset) clamp(56px,6vw,88px) var(--edge)}
 .plate-stack figure{margin:0}
 .half.plate-stack img{position:static;width:100%;height:auto}
 .half.plate-stack figcaption{position:static;padding:12px 0 0;background:none}
-.plate-stack .ruled{margin-top:30px}
+.plate-stack .ruled{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.plate-stack .ruled li{padding:14px 0 16px}
+.plate-stack .ruled li::before{position:static;display:block;margin-bottom:2px}
+/* Immune figure (right half): image and caption stack and centre together; the image fills its white panel from the text-column line */
+.split.flip .half.plate{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,5vw,80px) var(--inset);border-right:0}
+.split.flip .half.plate img{position:static;width:100%;height:auto}
+.split.flip .half.plate figcaption{position:static;padding:12px 0 0;text-align:left}
 .half-in h2{margin-bottom:18px}
 .half-in p+p{margin-top:14px}
 .half-in .lead{margin-bottom:4px}
@@ -256,16 +264,16 @@ sup.fn a:hover{text-decoration:underline}
 @keyframes motif-pulse{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes motif-drop{0%{transform:translateY(-34px);opacity:0}30%,100%{transform:none;opacity:1}}
 
-/* ---------- AKTX-101: crimson field with the dot plate ---------- */
-.half.field{background-color:var(--crimson);color:var(--on-red);display:flex;align-items:center}
-.field-in{margin-left:auto;width:100%}
+/* ---------- AKTX-101: deep field with the dot plate (crimson stays in the data) ---------- */
+.half.field{background-color:var(--deep);color:var(--on-red);display:flex;align-items:center}
+.field-in .plate{max-width:520px}
 .field-k{font:500 .74rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-red-mid);margin-bottom:28px}
 .plate{display:grid;gap:30px}
 .pl-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;align-items:center}
 .pl-n{font:600 clamp(3.4rem,6.4vw,5.4rem)/.9 var(--serif);color:#fff;letter-spacing:-.04em;grid-row:span 2}
 .pl-n small{font-size:.36em;font-weight:500;letter-spacing:0;color:var(--on-red-mid)}
 .pl-dots{width:100%;max-width:360px;height:auto}
-.pl-dots .on circle{fill:#fff}
+.pl-dots .on circle{fill:var(--accent)}
 .pl-dots .off circle{fill:none;stroke:oklch(1 0 0/.55);stroke-width:2.5}
 .pl-l{font:500 .8rem/1.4 var(--mono);color:var(--on-red)}
 .field-note{margin-top:30px;font-size:.88rem;color:var(--on-red-mid)}
@@ -273,8 +281,7 @@ sup.fn a:hover{text-decoration:underline}
 .kicker b{font:600 1.6rem/1 var(--serif);color:var(--accent-ink);margin-right:6px;letter-spacing:-.02em}
 .aside{font-style:italic;color:var(--text-mid)}
 
-/* ---------- pipeline: the drench, deep crimson ---------- */
-.sec-crimson-deep{background-color:var(--crimson-d)}
+/* ---------- pipeline: near-charcoal band (background in surface.css) ---------- */
 .sec-crimson-deep .lead{color:var(--on-red)}
 .sec-crimson-deep .eyebrow{color:var(--on-red-mid)}
 .pipe{border-top:2px solid oklch(1 0 0/.6);padding-top:6px}
@@ -342,16 +349,17 @@ sup.fn a:hover{text-decoration:underline}
   .hero-grid,.splice-head,.pipe-head,.inv-grid{grid-template-columns:minmax(0,1fr)}
   .hero-cta{justify-content:flex-start}
   .proofs{grid-template-columns:minmax(0,1fr);gap:18px}
-  .split{grid-template-columns:minmax(0,1fr);min-height:0}
+  .split,.split.split-57,.split.split-plate{grid-template-columns:minmax(0,1fr);min-height:0}
   .split.flip .half.photo{order:-1}
   .half.photo{aspect-ratio:3/2}
   .half.portrait{aspect-ratio:4/3}
-  .half-in{max-width:none;padding:44px 22px 52px;margin:0!important}
+  .half-in,.split .half.text:last-child .half-in,.split .half.text:first-child .half-in,.half.field .half-in{padding:44px 22px 52px}
   .half.plate{border-right:0;border-bottom:1px solid var(--line);padding:0;display:block}
   .half.plate img{position:static;width:100%;height:auto;padding:28px 18px 8px}
   .half.plate figcaption{position:static;padding:4px 22px 22px}
-  .half.plate-stack{order:2;padding:30px 22px 40px;border-bottom:0;border-top:1px solid var(--line)}
+  .half.plate-stack{order:2;padding:30px 22px 40px!important;border-bottom:0;border-top:1px solid var(--line)}
   .half.plate-stack img{padding:0}
+  .plate-stack .ruled{grid-template-columns:minmax(0,1fr)}
   .half.plate-stack figcaption{padding:10px 0 0}
   .vals li{padding-left:0}
   .v-d{position:static;display:block}
@@ -410,20 +418,25 @@ sup.fn a:hover{text-decoration:underline}
   background-position:11px 0,calc(100% - 11px) 0,0 0,0 0;
   background-repeat:no-repeat,no-repeat,repeat,repeat;
 }
-/* Crimson hero: two low-alpha brand-hue fields, negative strand ruling. White text on --accent-ink is 7.79:1 bare;
-   the fields only darken (L .36) or barely lighten (L .52 at 22% alpha), so no wash rescues contrast. */
-.sec-crimson{
+/* Hero: white stock (the .sec-white stack) plus one faint brand-hue bloom at the top right and a tint pool at the
+   lower left. Washes first, ink last; the bloom stays under 12% alpha so ink text keeps its bare-paper contrast. */
+.hero-light.sec-white{
   background-image:
-    radial-gradient(ellipse 60% 70% at 88% 12%,oklch(0.52 0.18 25.7 / 0.22),transparent 70%),
-    radial-gradient(ellipse 70% 80% at 6% 100%,oklch(0.36 0.15 25.7 / 0.5),transparent 70%),
-    repeating-linear-gradient(to bottom,transparent 0 95px,var(--sheet-neg-k) 95px 96px),
-    repeating-linear-gradient(to bottom,transparent 0 23px,var(--sheet-neg) 23px 24px);
+    radial-gradient(ellipse 46% 60% at 98% 0%,oklch(0.78 0.128 25.7 / 0.12),transparent 70%),
+    radial-gradient(ellipse 40% 55% at 0% 100%,oklch(0.965 0.017 25.7 / 0.9),transparent 70%),
+    linear-gradient(to right,var(--sheet-edge),var(--sheet-edge)),
+    linear-gradient(to right,var(--sheet-edge),var(--sheet-edge)),
+    repeating-linear-gradient(to bottom,transparent 0 95px,var(--rule-print-k) 95px 96px),
+    repeating-linear-gradient(to bottom,transparent 0 23px,var(--rule-print) 23px 24px);
+  background-size:100% 100%,100% 100%,1px 100%,1px 100%,100% 100%,100% 100%;
+  background-position:0 0,0 0,11px 0,calc(100% - 11px) 0,0 0,0 0;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat;
 }
-/* Pipeline drench: the A-peak lattice (two 60-degree rulings crossing into chevrons), negative, very low alpha. */
+/* Pipeline: near-charcoal with a faint brand-hue head wash; the A-peak lattice (two 60-degree rulings), negative, very low alpha. */
 .sec-crimson-deep{
-  background-color:var(--accent-ink-d);
+  background-color:oklch(0.21 0.022 25.7);
   background-image:
-    linear-gradient(to bottom,oklch(0.34 0.13 25.7 / 0.6),transparent 260px),
+    linear-gradient(to bottom,oklch(0.30 0.07 25.7 / 0.45),transparent 300px),
     repeating-linear-gradient(60deg,transparent 0 47px,var(--sheet-neg) 47px 48px),
     repeating-linear-gradient(-60deg,transparent 0 47px,var(--sheet-neg) 47px 48px);
 }
@@ -439,17 +452,17 @@ sup.fn a:hover{text-decoration:underline}
   background-position:0 0,11px 0,calc(100% - 11px) 0,0 0;
   background-repeat:no-repeat,no-repeat,no-repeat,repeat;
 }
-/* Crimson result field: a lifted corner and the negative strand ruling of the hero. */
+/* Deep result field: a lifted brand-hue corner and the negative strand ruling. */
 .half.field{
   background-image:
-    radial-gradient(ellipse 80% 60% at 100% 0%,oklch(0.52 0.18 25.7 / 0.25),transparent 70%),
+    radial-gradient(ellipse 80% 60% at 100% 0%,oklch(0.40 0.12 25.7 / 0.35),transparent 70%),
     repeating-linear-gradient(to bottom,transparent 0 23px,var(--sheet-neg) 23px 24px);
 }
 .table-scroll{background:var(--card)}
-@media print{.sec-white,.sec-tint,.sec-dark,.sec-crimson,.sec-crimson-deep,.half.field{background-image:none}}
+@media print{.sec-white,.sec-tint,.sec-dark,.hero-light,.sec-crimson-deep,.half.field{background-image:none}}
 @media (forced-colors:active){
   /* background-image is dropped: bands fall back to Canvas; the ruled lists keep their borders as structure. */
-  .sec-white,.sec-tint,.sec-dark,.sec-crimson,.sec-crimson-deep,.half.field{background-image:none}
+  .sec-white,.sec-tint,.sec-dark,.hero-light,.sec-crimson-deep,.half.field{background-image:none}
 }
 </style>
 </head>
@@ -479,7 +492,7 @@ sup.fn a:hover{text-decoration:underline}
 
 <main id="main" tabindex="-1">
 
-<section id="top" class="hero sec-crimson">
+<section id="top" class="hero hero-light sec-white">
   <div class="wrap hero-in">
     <p class="eyebrow">Nasdaq: AKTX &middot; Oncology ADCs</p>
     <h1>Antibody drug conjugates with a novel payload that targets <span class="h1-em">RNA splicing</span></h1>
@@ -494,8 +507,8 @@ sup.fn a:hover{text-decoration:underline}
     <div class="hero-grid">
       <p class="lead hero-lead">Akari Therapeutics is developing PH1, a proprietary payload designed to disrupt RNA splicing, a mechanism distinct from the ADC payloads that target microtubules or DNA.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup> Its lead TROP2-targeted ADC, AKTX-101, is in IND-enabling studies.</p>
       <div class="hero-cta">
-        <a class="btn btn-light" href="https://akaritx.com/wp-content/uploads/2026/11/AKTX_Corporate-Presentation_November2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-ghost-light" href="https://akaritx.com/2026/11/12/akari-therapeutics-reports-third-quarter-2026-financial-results-and-highlights-continued-progress-toward-clinical-development-of-differentiated-adc-payload-platform/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
+        <a class="btn btn-primary" href="https://akaritx.com/wp-content/uploads/2026/11/AKTX_Corporate-Presentation_November2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="https://akaritx.com/2026/11/12/akari-therapeutics-reports-third-quarter-2026-financial-results-and-highlights-continued-progress-toward-clinical-development-of-differentiated-adc-payload-platform/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
       </div>
     </div>
     <ul class="proofs">
@@ -507,7 +520,7 @@ sup.fn a:hover{text-decoration:underline}
 </section>
 
 <section id="payload" class="sec-tint split-band">
-  <div class="split">
+  <div class="split split-plate">
     <div class="half plate plate-stack">
       <figure>
       <img src="img/adc-schematic.jpg" width="1400" height="583" alt="Chemical structure of the PH1 payload and L22 linker attached to a trastuzumab antibody, labelled Tras PH1 ADC, drug-to-antibody ratio 3.5 to 4.0">
@@ -642,7 +655,7 @@ sup.fn a:hover{text-decoration:underline}
 </section>
 
 <section id="validation" class="sec-tint split-band">
-  <div class="split">
+  <div class="split split-57">
     <figure class="half photo portrait">
       <img src="img/ceo-gaslightwala.jpg" width="752" height="752" alt="Abizer Gaslightwala, President and Chief Executive Officer of Akari Therapeutics" loading="lazy">
       <figcaption>Abizer Gaslightwala, President and CEO. Photo from akaritx.com.</figcaption>
