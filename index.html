@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Akari Therapeutics, Plc (Nasdaq: AKTX) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Akari Therapeutics (Nasdaq: AKTX) investor relations page. Not affiliated with Akari Therapeutics, Plc; the official IR site is https://investor.akaritx.com/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#a71e22" --strategy committed  (committed)
+     accent   #a71e22 oklch(0.473 0.172 25.7)
+     measured: white on --accent-ink 7.79:1, --accent-ink on --paper 7.56:1, --text-mid on --tint 5.65:1 */
+  --H: 25.7; --Hn: 25.7;
+  --accent:        oklch(0.78 0.128 25.7); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; derived L0.78 */
+  --accent-lo:     oklch(0.78 0.128 25.7 / 0.14);
+  --accent-lt:     oklch(0.86 0.075 25.7); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.172 25.7); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.158 25.7); /* hover */
+  --ink:           oklch(0.26 0.010 25.7); /* headings */
+  --deep:          oklch(0.25 0.060 25.7); /* permanently dark band */
+  --deep-2:        oklch(0.18 0.048 25.7); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 25.7);
+  --card:          oklch(0.996 0.001 25.7);
+  --tint:          oklch(0.965 0.017 25.7); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 25.7); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.009 25.7);
+  --text-mid:      oklch(0.49 0.011 25.7);
+  --line:          oklch(0.30 0.010 25.7 / 0.13);
+  --line-d:        oklch(0.98 0.009 25.7 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.158 25.7 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 25.7 / 0.05);
+  --serif:         'Poppins', system-ui, sans-serif;
+  --sans:          'Lora', Georgia, serif;
+  --mono:          'Red Hat Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:layer */
+/* Akari Therapeutics: editorial-asymmetric, drenched crimson, oversized-type hero, photo-led.
+   Signature: "the splice" (#splice). Introns are drawn as the Akari A peak. */
+:root{--crimson:var(--accent-ink);--crimson-d:var(--accent-ink-d);--on-red:oklch(0.95 0.02 25.7);--on-red-mid:oklch(0.9 0.035 25.7);--muted-d:oklch(0.84 0.02 25.7)}
+body{font-size:17px}
+h1,h2,h3{font-weight:600;letter-spacing:-.022em}
+p{max-width:68ch}
+.nav-logo img{height:50px}
+sup.fn{font-size:.6em;line-height:0;vertical-align:super;margin-left:1px}
+sup.fn a{font-family:var(--mono);color:var(--accent-ink);text-decoration:none;padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+.btn-light{background:#fff;color:var(--crimson-d)}
+.btn-light:hover{background:var(--tint);color:var(--crimson-d)}
+.ruled{list-style:none;counter-reset:r;margin-top:26px;border-top:1px solid var(--line)}
+.ruled li{counter-increment:r;display:block;position:relative;padding:14px 0 14px 44px;border-bottom:1px solid var(--line);font-size:.98rem;line-height:1.55}
+.ruled li::before{position:absolute;left:0;top:15px;content:counter(r,decimal-leading-zero);font:500 .74rem/1.9 var(--mono);color:var(--accent-ink);letter-spacing:.06em}
+.ruled b{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:.95rem}
+
+/* ---------- hero: the type is the hero ---------- */
+.sec-crimson{background-color:var(--crimson);color:var(--on-red)}
+.hero{padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,80px)}
+.hero .eyebrow{color:var(--on-red)}
+.hero .eyebrow::before{background:#fff}
+.hero h1{color:#fff;font-size:clamp(2.6rem,7.7vw,6.9rem);line-height:.98;letter-spacing:-.035em;font-weight:600;max-width:none}
+.h1-em{font-weight:400;font-style:normal;color:var(--accent-lt)}
+.hero-strand{margin:clamp(22px,3vw,34px) 0 clamp(26px,3.4vw,40px);max-width:100%}
+.hero-strand svg{width:100%;height:auto;overflow:visible}
+.hs-line{stroke:oklch(1 0 0/.35);stroke-width:2;fill:none}
+.hs-ex rect{fill:oklch(1 0 0/.9)}
+.hs-pk path{stroke:var(--accent-lt);stroke-width:3;fill:none;stroke-linejoin:round}
+.hs-dot{fill:#fff;offset-path:path('M0 30 H210 L270 4 L330 30 H540 L600 4 L660 30 H870 L930 4 L990 30 H1140');offset-distance:58%;offset-rotate:0deg}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px 56px;align-items:end}
+.hero .lead{color:var(--on-red);font-size:clamp(1.1rem,1.6vw,1.32rem);max-width:56ch}
+.sec-dark sup.fn a{color:var(--accent-lt)}
+.hero sup.fn a{color:var(--on-red)}
+.field sup.fn a{color:var(--on-red-mid)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.proofs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(40px,5vw,64px)}
+.proofs li{border-top:2px solid oklch(1 0 0/.5);padding-top:16px;display:grid;gap:6px}
+.proofs b{font:600 clamp(1.5rem,2.6vw,2.15rem)/1.05 var(--serif);color:#fff;letter-spacing:-.02em}
+.proofs span{font-size:.95rem;line-height:1.5;color:var(--on-red);max-width:32ch}
+
+/* ---------- full-bleed splits (mass side per band) ---------- */
+.split-band{padding:0!important}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(88vh,800px)}
+.half{position:relative;margin:0;min-width:0}
+.half.text{display:flex;align-items:center}
+.half-in{max-width:560px;padding:clamp(56px,7vw,96px) clamp(22px,4.4vw,64px)}
+.split .half.text:last-child .half-in{margin-right:auto}
+.split .half.text:first-child .half-in{margin-left:auto}
+.half.photo{background-color:var(--deep)}
+.half.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.half figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;font:400 .74rem/1.5 var(--mono);color:#fff;background:linear-gradient(to top,oklch(0.18 0.04 25.7/.86),oklch(0.18 0.04 25.7/0))}
+.half figcaption sup.fn a{color:var(--accent-lt)}
+.half.plate{background:#fff;display:flex;align-items:center;justify-content:center;padding:clamp(40px,5vw,72px) clamp(22px,4vw,56px) 96px;border-right:1px solid var(--line)}
+.half.plate img{position:absolute;top:clamp(32px,4vw,56px);left:clamp(22px,3vw,44px);width:calc(100% - 2 * clamp(22px,3vw,44px));height:calc(100% - clamp(32px,4vw,56px) - 84px);object-fit:contain}
+.half.plate figcaption{color:var(--text-mid);background:none;padding:0 clamp(22px,3vw,44px) 26px}
+.half.plate figcaption sup.fn a{color:var(--accent-ink)}
+.half.portrait img{object-position:50% 28%}
+/* Payload: the wide schematic and its four annotations stack in one white plate, so the column height matches the text. */
+.half.plate-stack{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,5.5vw,80px) clamp(22px,4vw,56px)}
+.plate-stack figure{margin:0}
+.half.plate-stack img{position:static;width:100%;height:auto}
+.half.plate-stack figcaption{position:static;padding:12px 0 0;background:none}
+.plate-stack .ruled{margin-top:30px}
+.half-in h2{margin-bottom:18px}
+.half-in p+p{margin-top:14px}
+.half-in .lead{margin-bottom:4px}
+
+/* ---------- signature: the splice ---------- */
+.splice-band{padding-bottom:clamp(48px,6vw,80px)}
+.splice-head,.pipe-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 56px;align-items:end;margin-bottom:clamp(30px,4vw,48px)}
+.splice-head .lead,.pipe-head .lead{font-size:1.06rem}
+.splice{margin:0;border-top:2px solid var(--ink)}
+.sp-row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,300px);gap:20px 40px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.sp-k{font:600 1.05rem/1.25 var(--serif);color:var(--ink);display:flex;align-items:center;gap:12px}
+.sp-n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:500 .8rem/1 var(--mono);background:var(--tint);color:var(--accent-ink)}
+.ph1 .sp-n{background:var(--crimson);color:#fff}
+.sp-svg{width:100%;height:auto;overflow:visible}
+.sp-base{stroke:var(--tint-2);stroke-width:3;fill:none}
+.sp-ex{fill:var(--ink)}
+.ph1 .sp-ex{fill:var(--crimson)}
+.sp-pk path{stroke:var(--crimson);stroke-width:7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.sp-pk path.in{stroke:var(--accent);stroke-width:5}
+.sp-ret{fill:var(--accent);stroke:var(--crimson);stroke-width:2;stroke-dasharray:6 4}
+.sp-ghost{stroke:var(--tint-2);stroke-width:4;fill:none;stroke-dasharray:7 7}
+.sp-ab path{stroke:var(--ink);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sp-pay{fill:var(--crimson);stroke:#fff;stroke-width:3}
+.sp-run{fill:var(--accent);stroke:var(--crimson);stroke-width:3;offset-path:path('M0 104 H150 L197.5 22 L245 104 H395 L442.5 22 L490 104 H640');offset-distance:16%;offset-rotate:0deg}
+.sp-out{font-size:.96rem;line-height:1.55;color:var(--text)}
+.sp-cap{font:400 .76rem/1.55 var(--mono);color:var(--text-mid);padding-top:14px;max-width:none}
+
+/* motion: final state is the base state; every animated class contains "motif" */
+@media (prefers-reduced-motion:no-preference){
+  .motif-run{animation:motif-run 9s linear infinite}
+  .sp-run.motif-run{animation-duration:7s}
+  .motif-lift{transform-box:fill-box;transform-origin:50% 100%;animation:motif-lift 3.6s var(--ease) infinite}
+  .motif-lift.lag{animation-delay:-1.8s}
+  .motif-pulse{animation:motif-pulse 2.4s ease-in-out infinite}
+  .motif-drop{animation:motif-drop 4.8s var(--ease) infinite}
+}
+@keyframes motif-run{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes motif-lift{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+@keyframes motif-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes motif-drop{0%{transform:translateY(-34px);opacity:0}30%,100%{transform:none;opacity:1}}
+
+/* ---------- AKTX-101: crimson field with the dot plate ---------- */
+.half.field{background-color:var(--crimson);color:var(--on-red);display:flex;align-items:center}
+.field-in{margin-left:auto;width:100%}
+.field-k{font:500 .74rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-red-mid);margin-bottom:28px}
+.plate{display:grid;gap:30px}
+.pl-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;align-items:center}
+.pl-n{font:600 clamp(3.4rem,6.4vw,5.4rem)/.9 var(--serif);color:#fff;letter-spacing:-.04em;grid-row:span 2}
+.pl-n small{font-size:.36em;font-weight:500;letter-spacing:0;color:var(--on-red-mid)}
+.pl-dots{width:100%;max-width:360px;height:auto}
+.pl-dots .on circle{fill:#fff}
+.pl-dots .off circle{fill:none;stroke:oklch(1 0 0/.55);stroke-width:2.5}
+.pl-l{font:500 .8rem/1.4 var(--mono);color:var(--on-red)}
+.field-note{margin-top:30px;font-size:.88rem;color:var(--on-red-mid)}
+.kicker{margin-top:22px!important;padding-top:18px;border-top:1px solid var(--line);font-size:.98rem}
+.kicker b{font:600 1.6rem/1 var(--serif);color:var(--accent-ink);margin-right:6px;letter-spacing:-.02em}
+.aside{font-style:italic;color:var(--text-mid)}
+
+/* ---------- pipeline: the drench, deep crimson ---------- */
+.sec-crimson-deep{background-color:var(--crimson-d)}
+.sec-crimson-deep .lead{color:var(--on-red)}
+.sec-crimson-deep .eyebrow{color:var(--on-red-mid)}
+.pipe{border-top:2px solid oklch(1 0 0/.6);padding-top:6px}
+.pipe-cols,.pipe-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pipe-cols{margin-left:300px;font:500 .7rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-red-mid);padding:10px 0}
+.pipe-cols span{padding-left:10px;border-left:1px solid oklch(1 0 0/.25)}
+.pipe-row{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:center;padding:18px 0;border-top:1px solid oklch(1 0 0/.2)}
+.pipe-name{display:grid;gap:4px;padding-right:20px}
+.pipe-name b{font:600 1.35rem/1.1 var(--serif);color:#fff}
+.pipe-name span{font-size:.86rem;color:var(--on-red)}
+.pipe-track{position:relative;height:44px;background-image:linear-gradient(to right,oklch(1 0 0/.25) 1px,transparent 1px);background-size:25% 100%}
+.pipe-bar{position:absolute;left:0;top:8px;bottom:8px;width:var(--w);background-color:#fff;background-image:linear-gradient(90deg,oklch(1 0 0/.55),#fff);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);border-radius:3px 0 0 3px}
+.pipe-plan{position:absolute;left:calc(75% + 8px);right:0;top:8px;bottom:8px;display:flex;align-items:center;padding:0 12px;border:1.5px dashed oklch(1 0 0/.6);border-radius:3px;font:500 .72rem/1.1 var(--mono);letter-spacing:.06em;color:#fff}
+.pipe-bar.lead-bar{background-image:linear-gradient(90deg,var(--accent-lt),#fff)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:clamp(36px,4.6vw,56px)}
+.steps li{border-top:2px solid var(--accent-lt);padding-top:14px;font-size:.95rem;line-height:1.5;color:var(--on-red)}
+.st-d{display:block;font:600 1.3rem/1.1 var(--serif);color:#fff;margin-bottom:6px}
+.pipe-note{margin-top:26px;font-size:.9rem;color:var(--on-red-mid)}
+
+/* ---------- validation ---------- */
+.q{margin:6px 0 24px}
+.q p:first-child{font:500 clamp(1.2rem,1.9vw,1.5rem)/1.38 var(--serif);color:var(--ink);letter-spacing:-.012em}
+.q-by{margin-top:10px;font:400 .78rem/1.4 var(--mono);color:var(--text-mid)}
+.vals{list-style:none;border-top:1px solid var(--line)}
+.vals li{display:block;position:relative;padding:12px 0 12px 96px;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.5}
+.v-d{position:absolute;left:0;top:13px;font:500 .72rem/1.9 var(--mono);color:var(--accent-ink);letter-spacing:.06em;text-transform:uppercase}
+.vals b{font-family:var(--serif);font-weight:600;color:var(--ink)}
+
+/* ---------- investors ---------- */
+.inv-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px 72px;align-items:start}
+.money{margin-top:26px;border-top:1px solid var(--line-d)}
+.money div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line-d)}
+.money dt{font:600 clamp(2.2rem,3.6vw,3rem)/1 var(--serif);color:#fff;letter-spacing:-.03em}
+.money dd{font-size:.95rem;line-height:1.5;color:var(--muted-d)}
+.inv-note{margin-top:20px;font-size:.9rem;color:var(--muted-d)}
+.inv-btns{display:flex;flex-wrap:wrap;gap:12px}
+.news-h{margin:34px 0 8px;font-size:1.1rem}
+.news{list-style:none;border-top:1px solid var(--line-d)}
+.news li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line-d);font-size:.94rem;line-height:1.45}
+.news time{font:400 .74rem/1.9 var(--mono);color:var(--accent-lt)}
+.news a{color:#fff;text-decoration:underline;text-decoration-color:oklch(1 0 0/.3);text-underline-offset:4px}
+.news a:hover{text-decoration-color:#fff}
+.contact{margin-top:22px;font-size:.9rem;color:var(--muted-d)}
+.contact a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.contact b{color:#fff}
+
+/* ---------- footer ---------- */
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-bottom:28px;border-bottom:1px solid var(--line-d)}
+.foot-brand{display:flex;align-items:center;gap:14px;margin:0;font:400 .95rem/1.3 var(--sans);color:#fff}
+.foot-mark{width:72px;height:72px}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
+.footer-links a{color:var(--muted-d);font-size:.86rem;text-decoration:underline;text-decoration-color:oklch(0.86 0.06 25.7/.5);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.sources-wrap{padding-top:26px}
+.sources-h{font:500 .72rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-lt);margin:0 0 10px}
+.sources{padding-left:22px;font-size:.78rem;line-height:1.6;color:oklch(0.82 0.02 25.7);display:grid;gap:4px;max-width:112ch}
+.sources a{color:oklch(0.95 0.01 25.7);text-decoration:underline;text-underline-offset:3px}
+.method{font-size:.76rem;color:oklch(0.78 0.02 25.7);margin-top:14px;max-width:112ch}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .sp-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sp-k{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .hero-grid,.splice-head,.pipe-head,.inv-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-cta{justify-content:flex-start}
+  .proofs{grid-template-columns:minmax(0,1fr);gap:18px}
+  .split{grid-template-columns:minmax(0,1fr);min-height:0}
+  .split.flip .half.photo{order:-1}
+  .half.photo{aspect-ratio:3/2}
+  .half.portrait{aspect-ratio:4/3}
+  .half-in{max-width:none;padding:44px 22px 52px;margin:0!important}
+  .half.plate{border-right:0;border-bottom:1px solid var(--line);padding:0;display:block}
+  .half.plate img{position:static;width:100%;height:auto;padding:28px 18px 8px}
+  .half.plate figcaption{position:static;padding:4px 22px 22px}
+  .half.plate-stack{order:2;padding:30px 22px 40px;border-bottom:0;border-top:1px solid var(--line)}
+  .half.plate-stack img{padding:0}
+  .half.plate-stack figcaption{padding:10px 0 0}
+  .vals li{padding-left:0}
+  .v-d{position:static;display:block}
+  .sp-row{grid-template-columns:minmax(0,1fr);gap:14px}
+  .pipe-cols{margin-left:0;font-size:.6rem;letter-spacing:.04em}
+  .pipe-cols span{padding-left:5px}
+  .pipe-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pipe-plan{display:none}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 20px}
+  .money div{grid-template-columns:minmax(0,1fr);gap:6px}
+  .news li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .nav-logo img{height:44px}
+}
+@media print{
+  .sec-crimson,.sec-crimson-deep,.half.field{background:#fff!important;color:#111!important}
+  .sec-crimson *,.sec-crimson-deep *,.half.field *{color:#111!important}
+  .pl-dots .on circle{fill:#111}
+}
+/* mc:surface */
+/* Surface system: "strand ruling", derived from the signature (the splice).
+   A strand is ruled every 24px with a heavier exon line every 96px. Polarity flip:
+   printed dark ruling on white stock, BLIND WHITE ruling on tint, negative ruling on crimson and dark.
+   Light stock layer order: washes FIRST (on top), ink LAST (under). */
+:root{
+  --rule-print: oklch(0.30 0.01 25.7 / 0.045);  /* printed minor, white stock */
+  --rule-print-k: oklch(0.30 0.01 25.7 / 0.075);/* printed major (exon line) */
+  --sheet-edge: oklch(0.40 0.158 25.7 / 0.26);  /* trim hairlines, 11px inside band edges: gutter only */
+  --blind: oklch(1 0 0 / 0.55);
+  --blind-k: oklch(1 0 0 / 0.9);
+  --sheet-neg: oklch(0.98 0.02 25.7 / 0.06);
+  --sheet-neg-k: oklch(0.98 0.02 25.7 / 0.10);
+}
+/* White stock: head wash on top, printed strand ruling under, trim hairlines.
+   Text tokens validated on bare --paper (palette.mjs --check); the ruling is the darkest layer at 4.5% alpha. */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to bottom,var(--tint) 0,oklch(0.99 0.004 25.7 / 0) 230px),
+    linear-gradient(to right,var(--sheet-edge),var(--sheet-edge)),
+    linear-gradient(to right,var(--sheet-edge),var(--sheet-edge)),
+    repeating-linear-gradient(to bottom,transparent 0 95px,var(--rule-print-k) 95px 96px),
+    repeating-linear-gradient(to bottom,transparent 0 23px,var(--rule-print) 23px 24px);
+  background-size:100% 100%,1px 100%,1px 100%,100% 100%,100% 100%;
+  background-position:0 0,11px 0,calc(100% - 11px) 0,0 0,0 0;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat;
+}
+/* Tint stock: BLIND WHITE ruling (raises contrast, never lowers it), white trim hairlines. */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    linear-gradient(to right,var(--blind-k),var(--blind-k)),
+    linear-gradient(to right,var(--blind-k),var(--blind-k)),
+    repeating-linear-gradient(to bottom,transparent 0 94px,var(--blind-k) 94px 96px),
+    repeating-linear-gradient(to bottom,transparent 0 23px,var(--blind) 23px 24px);
+  background-size:1px 100%,1px 100%,100% 100%,100% 100%;
+  background-position:11px 0,calc(100% - 11px) 0,0 0,0 0;
+  background-repeat:no-repeat,no-repeat,repeat,repeat;
+}
+/* Crimson hero: two low-alpha brand-hue fields, negative strand ruling. White text on --accent-ink is 7.79:1 bare;
+   the fields only darken (L .36) or barely lighten (L .52 at 22% alpha), so no wash rescues contrast. */
+.sec-crimson{
+  background-image:
+    radial-gradient(ellipse 60% 70% at 88% 12%,oklch(0.52 0.18 25.7 / 0.22),transparent 70%),
+    radial-gradient(ellipse 70% 80% at 6% 100%,oklch(0.36 0.15 25.7 / 0.5),transparent 70%),
+    repeating-linear-gradient(to bottom,transparent 0 95px,var(--sheet-neg-k) 95px 96px),
+    repeating-linear-gradient(to bottom,transparent 0 23px,var(--sheet-neg) 23px 24px);
+}
+/* Pipeline drench: the A-peak lattice (two 60-degree rulings crossing into chevrons), negative, very low alpha. */
+.sec-crimson-deep{
+  background-color:var(--accent-ink-d);
+  background-image:
+    linear-gradient(to bottom,oklch(0.34 0.13 25.7 / 0.6),transparent 260px),
+    repeating-linear-gradient(60deg,transparent 0 47px,var(--sheet-neg) 47px 48px),
+    repeating-linear-gradient(-60deg,transparent 0 47px,var(--sheet-neg) 47px 48px);
+}
+/* Deep investors band: negative strand ruling plus a crimson glow at the money column. */
+.investors.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    radial-gradient(ellipse 50% 70% at 0% 0%,oklch(0.40 0.14 25.7 / 0.35),transparent 70%),
+    linear-gradient(to right,var(--sheet-neg-k),var(--sheet-neg-k)),
+    linear-gradient(to right,var(--sheet-neg-k),var(--sheet-neg-k)),
+    repeating-linear-gradient(to bottom,transparent 0 23px,var(--sheet-neg) 23px 24px);
+  background-size:100% 100%,1px 100%,1px 100%,100% 100%;
+  background-position:0 0,11px 0,calc(100% - 11px) 0,0 0;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat;
+}
+/* Crimson result field: a lifted corner and the negative strand ruling of the hero. */
+.half.field{
+  background-image:
+    radial-gradient(ellipse 80% 60% at 100% 0%,oklch(0.52 0.18 25.7 / 0.25),transparent 70%),
+    repeating-linear-gradient(to bottom,transparent 0 23px,var(--sheet-neg) 23px 24px);
+}
+.table-scroll{background:var(--card)}
+@media print{.sec-white,.sec-tint,.sec-dark,.sec-crimson,.sec-crimson-deep,.half.field{background-image:none}}
+@media (forced-colors:active){
+  /* background-image is dropped: bands fall back to Canvas; the ruled lists keep their borders as structure. */
+  .sec-white,.sec-tint,.sec-dark,.sec-crimson,.sec-crimson-deep,.half.field{background-image:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Akari Therapeutics, Plc. Official investor relations: <a href="https://investor.akaritx.com/" target="_blank" rel="noopener">investor.akaritx.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#main"><span class="nav-logo"><img src="img/logo.png" alt="Akari Therapeutics" width="496" height="430"></span><span class="nav-tick">Nasdaq: AKTX</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#payload">PH1 payload</a></li>
+        <li><a href="#aktx-101">AKTX-101</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#validation">Partners</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001541157&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://akaritx.com/wp-content/uploads/2026/11/AKTX_Corporate-Presentation_November2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="top" class="hero sec-crimson">
+  <div class="wrap hero-in">
+    <p class="eyebrow">Nasdaq: AKTX &middot; Oncology ADCs</p>
+    <h1>Antibody drug conjugates with a novel payload that targets <span class="h1-em">RNA splicing</span></h1>
+    <div class="hero-strand" id="hero-motif" aria-hidden="true">
+      <svg viewBox="0 0 1140 40" preserveAspectRatio="none" focusable="false">
+        <path class="hs-line" d="M0 30 H1140"/>
+        <g class="hs-ex"><rect x="0" y="24" width="210" height="12" rx="3"/><rect x="330" y="24" width="210" height="12" rx="3"/><rect x="660" y="24" width="210" height="12" rx="3"/><rect x="990" y="24" width="150" height="12" rx="3"/></g>
+        <g class="hs-pk motif-lift"><path d="M210 30 L270 4 L330 30"/><path d="M540 30 L600 4 L660 30"/><path d="M870 30 L930 4 L990 30"/></g>
+        <circle class="hs-dot motif-run" r="5" cx="0" cy="0"/>
+      </svg>
+    </div>
+    <div class="hero-grid">
+      <p class="lead hero-lead">Akari Therapeutics is developing PH1, a proprietary payload designed to disrupt RNA splicing, a mechanism distinct from the ADC payloads that target microtubules or DNA.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup> Its lead TROP2-targeted ADC, AKTX-101, is in IND-enabling studies.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="https://akaritx.com/wp-content/uploads/2026/11/AKTX_Corporate-Presentation_November2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost-light" href="https://akaritx.com/2026/11/12/akari-therapeutics-reports-third-quarter-2026-financial-results-and-highlights-continued-progress-toward-clinical-development-of-differentiated-adc-payload-platform/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </div>
+    </div>
+    <ul class="proofs">
+      <li class="reveal"><b>GLP toxicology</b><span>study under way for AKTX-101, with data expected in the fourth quarter of 2026<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+      <li class="reveal" style="--d:.08s"><b>Mid-2027</b><span>planned start of the first-in-human Phase 1 trial<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></span></li>
+      <li class="reveal" style="--d:.16s"><b>Sept 2038</b><span>composition-of-matter patent coverage for the PH1 payloads and linkers<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="payload" class="sec-tint split-band">
+  <div class="split">
+    <div class="half plate plate-stack">
+      <figure>
+      <img src="img/adc-schematic.jpg" width="1400" height="583" alt="Chemical structure of the PH1 payload and L22 linker attached to a trastuzumab antibody, labelled Tras PH1 ADC, drug-to-antibody ratio 3.5 to 4.0">
+      <figcaption>PH1 payload and L22 linker on an antibody (trastuzumab, a research construct). From Akari's SITC 2025 poster.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></figcaption>
+    </figure>
+      <ol class="ruled">
+        <li><b>Novel mechanism.</b> Disrupts RNA splicing, depleting RNAs essential to cancer cell survival and growth.</li>
+        <li><b>Potent.</b> Sub-nanomolar activity across multiple cancer cell lines and tumor models.</li>
+        <li><b>Built against resistance.</b> A poor substrate for the MDR/ABC transporters linked to resistance to many established payloads.</li>
+        <li><b>Immune activation.</b> Mis-spliced RNAs may generate neoantigens that stimulate innate and adaptive immune responses.<sup class="fn"><a href="#fn-3">3</a></sup></li>
+      </ol>
+    </div>
+    <div class="half text">
+      <div class="half-in">
+        <p class="eyebrow">The PH1 payload</p>
+        <h2>A payload class built for patients who relapse on today's ADCs</h2>
+        <p class="lead">Commercial ADC success has been built on two dominant payload classes, and a second ADC with the same payload class has shown significantly less efficacy than the line before it.<sup class="fn"><a href="#fn-3">3</a></sup> PH1, a proprietary third-generation Thailanstatin analog, works another way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="splice" class="sec-white splice-band">
+  <div class="wrap">
+    <div class="splice-head">
+      <h2>How PH1 works: it stops the cell editing its own messages</h2>
+      <p class="lead">Before a gene becomes a protein, the spliceosome cuts the introns out of its RNA and joins the exons. PH1 binds the SF3B1 spliceosome complex and blocks that step.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+    </div>
+    <figure class="splice" role="group" aria-label="Diagram comparing normal RNA splicing with splicing disrupted by the PH1 payload">
+      <div class="sp-row">
+        <p class="sp-k"><span class="sp-n">A</span>Normal splicing</p>
+        <svg class="sp-svg" viewBox="0 0 640 130" aria-hidden="true" focusable="false">
+          <path class="sp-base" d="M0 104 H640"/>
+          <rect class="sp-ex" x="0" y="90" width="150" height="28" rx="6"/><rect class="sp-ex" x="245" y="90" width="150" height="28" rx="6"/><rect class="sp-ex" x="490" y="90" width="150" height="28" rx="6"/>
+          <g class="sp-pk motif-lift"><path d="M150 104 L197.5 22 L245 104"/><path class="in" d="M170 104 L197.5 56 L225 104"/></g>
+          <g class="sp-pk motif-lift lag"><path d="M395 104 L442.5 22 L490 104"/><path class="in" d="M415 104 L442.5 56 L470 104"/></g>
+          <circle class="sp-run motif-run" r="7" cx="0" cy="0"/>
+        </svg>
+        <p class="sp-out">The introns loop out, the three exons join and the cell makes the protein.</p>
+      </div>
+      <div class="sp-row ph1">
+        <p class="sp-k"><span class="sp-n">B</span>With the PH1 payload</p>
+        <svg class="sp-svg" viewBox="0 0 640 130" aria-hidden="true" focusable="false">
+          <path class="sp-base" d="M0 104 H640"/>
+          <rect class="sp-ex" x="0" y="90" width="150" height="28" rx="6"/><rect class="sp-ex" x="245" y="90" width="150" height="28" rx="6"/><rect class="sp-ex" x="490" y="90" width="150" height="28" rx="6"/>
+          <rect class="sp-ret motif-pulse" x="150" y="94" width="95" height="20" rx="3"/>
+          <path class="sp-ghost" d="M150 104 L197.5 22 L245 104"/>
+          <g class="sp-pk"><path d="M395 104 L442.5 22 L490 104"/><path class="in" d="M415 104 L442.5 56 L470 104"/></g>
+          <g class="sp-ab"><path d="M197.5 78 V46 M197.5 46 L180 22 M197.5 46 L215 22"/></g>
+          <circle class="sp-pay motif-drop" r="8" cx="197.5" cy="86"/>
+        </svg>
+        <p class="sp-out">The intron stays in. The mis-spliced RNAs deplete proteins cancer cells need, and some may generate neoantigens the immune system can recognise.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      </div>
+      <figcaption class="sp-cap">Schematic for illustration. Exons are the solid blocks; introns are drawn as the peak of the Akari mark. In row B an antibody delivers PH1 to the cancer cell.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="aktx-101" class="sec-tint split-band">
+  <div class="split">
+    <div class="half field">
+      <div class="half-in field-in">
+        <p class="field-k">Day 150, NCI-N87 mouse xenograft model</p>
+        <div class="plate" data-viz role="img" aria-label="Tumors regressed at day 150: AKTX-101 at 3 mg/kg, 5 of 10; Trodelvy at 10 mg/kg, 2 of 10">
+          <div class="pl-row">
+            <p class="pl-n">5<small>/10</small></p>
+            <svg class="pl-dots" viewBox="0 0 400 40" aria-hidden="true" focusable="false"><g class="on"><circle cx="20" cy="20" r="15"/><circle cx="60" cy="20" r="15"/><circle cx="100" cy="20" r="15"/><circle cx="140" cy="20" r="15"/><circle cx="180" cy="20" r="15"/></g><g class="off"><circle cx="220" cy="20" r="14"/><circle cx="260" cy="20" r="14"/><circle cx="300" cy="20" r="14"/><circle cx="340" cy="20" r="14"/><circle cx="380" cy="20" r="14"/></g></svg>
+            <p class="pl-l">AKTX-101, 3 mg/kg, DAR 4</p>
+          </div>
+          <div class="pl-row">
+            <p class="pl-n">2<small>/10</small></p>
+            <svg class="pl-dots" viewBox="0 0 400 40" aria-hidden="true" focusable="false"><g class="on"><circle cx="20" cy="20" r="15"/><circle cx="60" cy="20" r="15"/></g><g class="off"><circle cx="100" cy="20" r="14"/><circle cx="140" cy="20" r="14"/><circle cx="180" cy="20" r="14"/><circle cx="220" cy="20" r="14"/><circle cx="260" cy="20" r="14"/><circle cx="300" cy="20" r="14"/><circle cx="340" cy="20" r="14"/><circle cx="380" cy="20" r="14"/></g></svg>
+            <p class="pl-l">Trodelvy&reg;, 10 mg/kg, DAR 7.6</p>
+          </div>
+        </div>
+        <p class="field-note">Tumors regressed at the end of study. Each dot is one tumor. Akari internal data.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      </div>
+    </div>
+    <div class="half text">
+      <div class="half-in">
+        <p class="eyebrow">Lead program</p>
+        <h2>AKTX-101: a TROP2 ADC carrying PH1</h2>
+        <p>AKTX-101 pairs a proprietary TROP2 antibody with the PH1 payload through a non-cleavable linker.<sup class="fn"><a href="#fn-4">4</a></sup> In a gastric cancer model it regressed more tumors than Trodelvy&reg;, an approved TROP2 ADC, at a lower dose and drug-to-antibody ratio, with statistically superior tumor growth inhibition at days 20 and 41.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+        <p>The first target is urothelial cancer. AKTX-101 showed sub-nanomolar potency in every bladder cancer line tested.<sup class="fn"><a href="#fn-1">1</a></sup> It inhibited tumor growth in a model where Padcev&reg; had limited activity, and slowed tumors that had become resistant to Trodelvy&reg;.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+        <p class="kicker"><b>~75,000</b> patients in second-line metastatic urothelial cancer across the US, EU5, Japan and China, by the company's estimate.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="immune" class="sec-white split-band">
+  <div class="split flip">
+    <div class="half text">
+      <div class="half-in">
+        <p class="eyebrow">Beyond cytotoxicity</p>
+        <h2>A payload that also engages the immune system</h2>
+        <p>In cell studies PH1 generated about nine times more potential neoantigen-generating RNA transcripts than DM4, a microtubule-inhibitor payload.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+        <p>In a mouse colon cancer model, a PH1 ADC given with a checkpoint inhibitor cleared tumors completely in seven of eight mice. When those mice were rechallenged with the same cancer cells, no tumors grew, evidence of immunological memory.<sup class="fn"><a href="#fn-4">4</a></sup><sup class="fn"><a href="#fn-5">5</a></sup></p>
+        <p class="aside">That opens combinations: with anti-PD-1/PD-L1 therapies, and with TOP1 inhibitor payloads in a dual-payload ADC.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      </div>
+    </div>
+    <figure class="half plate">
+      <img src="img/immune-mechanism.jpg" width="1400" height="1000" alt="Illustration of a target cancer cell displaying payload-induced neoepitopes, with T cells, a B cell, myeloid cells and antibodies attacking it" loading="lazy">
+      <figcaption>Proposed mechanism, from Akari's SITC 2025 poster.<sup class="fn"><a href="#fn-5">5</a></sup></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="pipeline" class="sec-dark sec-crimson-deep">
+  <div class="wrap">
+    <div class="pipe-head">
+      <h2>Two programs, one payload, a path to the clinic</h2>
+      <p class="lead">Every program is built on PH1. AKTX-101 is in IND-enabling work, with the GLP toxicology study under way.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+    </div>
+    <div class="pipe" data-viz role="img" aria-label="Pipeline: AKTX-101, TROP2-PH1, urothelial and other solid tumors, in IND-enabling studies, Phase 1 planned for mid-2027; AKTX-102, CEACAM5-PH1, colon, gastric and lung cancers, preclinical">
+      <div class="pipe-cols" aria-hidden="true"><span>Discovery</span><span>Preclinical</span><span>IND-enabling</span><span>Phase 1</span></div>
+      <div class="pipe-row">
+        <p class="pipe-name"><b>AKTX-101</b><span>TROP2-PH1 &middot; urothelial and other solid tumors</span></p>
+        <div class="pipe-track"><i class="pipe-bar lead-bar" style="--w:61%"></i><span class="pipe-plan">Planned mid-2027</span></div>
+      </div>
+      <div class="pipe-row">
+        <p class="pipe-name"><b>AKTX-102</b><span>CEACAM5-PH1 &middot; colon, gastric and lung cancers</span></p>
+        <div class="pipe-track"><i class="pipe-bar" style="--w:38%"></i></div>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><span class="st-d">Dec 2025</span>GMP manufacturing for AKTX-101 begins with WuXi Biologics/XDC<sup class="fn"><a href="#fn-4">4</a></sup></li>
+      <li><span class="st-d">Q4 2026</span>GLP toxicology study initiated and under way, with data expected in the quarter<sup class="fn"><a href="#fn-3">3</a></sup></li>
+      <li><span class="st-d">Mid-2027</span>IND filing and first-in-human Phase 1, planned subject to additional financing:<sup class="fn"><a href="#fn-2">2</a></sup> dose escalation in 12 to 24 patients, then a urothelial expansion<sup class="fn"><a href="#fn-3">3</a></sup></li>
+    </ol>
+  </div>
+</section>
+
+<section id="validation" class="sec-tint split-band">
+  <div class="split">
+    <figure class="half photo portrait">
+      <img src="img/ceo-gaslightwala.jpg" width="752" height="752" alt="Abizer Gaslightwala, President and Chief Executive Officer of Akari Therapeutics" loading="lazy">
+      <figcaption>Abizer Gaslightwala, President and CEO. Photo from akaritx.com.</figcaption>
+    </figure>
+    <div class="half text">
+      <div class="half-in">
+        <p class="eyebrow">Partners and protection</p>
+        <blockquote class="q"><p>&ldquo;The ADC landscape is rapidly evolving, and we believe the next wave of innovation will be driven not simply by new targets, but by novel payloads capable of overcoming the limitations of current treatments.&rdquo;</p><p class="q-by">Abizer Gaslightwala, November 12, 2026<sup class="fn"><a href="#fn-2">2</a></sup></p></blockquote>
+        <ul class="vals">
+          <li><span class="v-d">Apr 2026</span><b>WuXi XDC</b> development and manufacturing partnership, including scale-up and GMP supply of the PH1 payload for AKTX-101<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></li>
+          <li><span class="v-d">Jul 2026</span><b>Whitehawk Therapeutics</b> research collaboration on PH1 with a TOP1 inhibitor ADC platform<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></li>
+          <li><span class="v-d">Patents</span><b>PH1 family granted</b> in the US, China, Israel, India, Mexico and Brazil;<sup class="fn"><a href="#fn-4">4</a></sup> European grant announced May 2026;<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup> Australian acceptance announced April 2026<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></li>
+          <li><span class="v-d">Jul 2026</span><b>Patricia LoRusso, D.O.</b>, former AACR president, joins the Scientific Advisory Board<sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup></li>
+          <li><span class="v-d">Oct 2026</span><b>Vatnak Vat-Ho</b> appointed Chief Business Officer, with ADC payload deal experience involving Exelixis and BioNTech<sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="investors" class="sec-dark investors">
+  <div class="wrap inv-grid">
+    <div class="inv-money">
+      <p class="eyebrow">Investor information</p>
+      <h2>Funding the path to Phase 1</h2>
+      <dl class="money">
+        <div><dt>$8.3M</dt><dd>capital received in Q2 2026: a $5.5M private placement led by existing investors plus warrant exercises<sup class="fn"><a href="#fn-12" id="fr-12">12</a></sup></dd></div>
+        <div><dt>$2.9M</dt><dd>approximate proceeds from warrant exercises in Q3 2026; $0.7M of convertible notes repaid in full<sup class="fn"><a href="#fn-2">2</a></sup></dd></div>
+        <div><dt>$5.7M</dt><dd>cash at September 30, 2026<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+      </dl>
+      <p class="inv-note">Q3 2026 operating expenses were $4.7M, against $7.4M a year earlier, which included a $5.2M non-cash impairment. Research and development rose to $2.1M from $0.2M.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <div class="inv-act">
+      <div class="inv-btns">
+        <a class="btn btn-light" href="https://akaritx.com/wp-content/uploads/2026/11/AKTX_Corporate-Presentation_November2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost-light" href="https://akaritx.com/2026/11/12/akari-therapeutics-reports-third-quarter-2026-financial-results-and-highlights-continued-progress-toward-clinical-development-of-differentiated-adc-payload-platform/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Explore Quarterly Results</a>
+        <a class="btn btn-ghost-light" href="http://investor.akaritx.com/investor-resources/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=alerts" target="_blank" rel="noopener">Sign up for investor alerts</a>
+      </div>
+      <h3 class="news-h">Recent news</h3>
+      <ul class="news">
+        <li><time datetime="2026-11-12">Nov 12, 2026</time><a href="https://akaritx.com/2026/11/12/akari-therapeutics-reports-third-quarter-2026-financial-results-and-highlights-continued-progress-toward-clinical-development-of-differentiated-adc-payload-platform/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Third quarter 2026 results and progress toward clinical development</a></li>
+        <li><time datetime="2026-10-13">Oct 13, 2026</time><a href="https://akaritx.com/2026/10/13/akari-therapeutics-appoints-accomplished-oncology-and-adc-deal-executive-vatnak-vat-ho-as-chief-business-officer-to-drive-strategic-growth-and-partnering/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Vatnak Vat-Ho appointed Chief Business Officer</a></li>
+        <li><time datetime="2026-10-01">Oct 1, 2026</time><a href="https://akaritx.com/2026/10/01/akari-therapeutics-expands-intellectual-property-portfolio-with-pct-filing-for-adc-payload-related-to-rna-splicing-in-cancers/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">PCT patent filing on PH1 and RNA splicing in cancers</a></li>
+        <li><time datetime="2026-08-18">Aug 18, 2026</time><a href="https://akaritx.com/2026/08/18/akari-therapeutics-builds-momentum-for-aktx-101-with-compelling-urothelial-cancer-data-supporting-differentiated-adc-strategy/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Urothelial cancer data for AKTX-101</a></li>
+        <li><time datetime="2026-07-21">Jul 21, 2026</time><a href="https://akaritx.com/2026/07/21/akari-therapeutics-enters-strategic-research-collaboration-with-whitehawk-therapeutics/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Research collaboration with Whitehawk Therapeutics</a></li>
+      </ul>
+      <p class="contact"><b>Investor relations:</b> JTC Team, LLC, Jenene Thomas, <a href="mailto:AKTX@jtcir.com">AKTX@jtcir.com</a>, 908-824-0775<sup class="fn"><a href="#fn-2">2</a></sup></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <p class="foot-brand"><img class="foot-mark" src="img/logo-white.png" width="600" height="600" alt=""><span>Akari Therapeutics, Plc &middot; Tampa, FL and London</span></p>
+  <p class="footer-links"><a href="https://investor.akaritx.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001541157&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://www.sec.gov/Archives/edgar/data/1541157/000149315226051372/0001493152-26-051372-index.htm" target="_blank" rel="noopener">Q3 2026 Form 10-Q</a><a href="https://akaritx.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">akaritx.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1541157/000149315226051372/form10-q.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 12, 2026: company overview, AKTX-101 potency in bladder cancer lines, cash, operating expenses (Item 2, Results of Operations)</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1541157/000149315226051486/ex99-1.htm" target="_blank" rel="noopener">Akari Therapeutics Reports Third Quarter 2026 Financial Results</a>, press release dated Nov 12, 2026, Exhibit 99.1 to <a href="https://www.sec.gov/Archives/edgar/data/1541157/000149315226051486/0001493152-26-051486-index.htm" target="_blank" rel="noopener">Form 8-K filed Nov 12, 2026</a>: GLP toxicology, urothelial findings, Phase 1 timing and financing, warrant proceeds, CEO quote, investor relations contact</li>
+  <li id="fn-3"><a href="https://akaritx.com/wp-content/uploads/2026/11/AKTX_Corporate-Presentation_November2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=akari-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">Akari Therapeutics corporate presentation, November 2026</a>: payload classes and sequencing (slides 6 and 8), PH1 attributes and mechanism (slides 9 to 12), AKTX-101 design and the NCI-N87 study (slides 19 and 20, Akari internal data), GLP toxicology status and timing (slides 4 and 22), urothelial patient estimate (slide 23), Phase 1 design (slide 25), pipeline and milestones (slides 3, 4 and 28)</li>
+  <li id="fn-4"><a href="https://www.sec.gov/Archives/edgar/data/1541157/000149315226013664/form10-k.htm" target="_blank" rel="noopener">Form 10-K for 2025</a>, filed Mar 30, 2026: Manufacturing (WuXi Biologics/XDC selected December 2025) and Business (AKTX-101 design, the preclinical immune-memory rechallenge study) and Intellectual Property (PH1 patent family grants, composition-of-matter coverage through September 2038)</li>
+  <li id="fn-5"><a href="https://akaritx.com/wp-content/uploads/2025/11/SITC-Nov-2025-e-Poster-AKTX.pdf" target="_blank" rel="noopener">A Novel Splicing-Targeted ADC Drives Immune Activation, Synergy with Checkpoint Inhibitors, and Enhanced Therapeutic Potential beyond Cytotoxicity</a>, Akari e-poster, Society for Immunotherapy of Cancer (SITC) 2025 annual meeting, Nov 5 to 9, 2025: panels C and Q, and the abstract (MC38-hHer2 model, trastuzumab-PH1)</li>
+  <li id="fn-6"><a href="https://akaritx.com/2026/04/06/akari-therapeutics-announces-strategic-partnershipwith-wuxi-xdc-to-advance-development-of-its-novel-adc-payload-targeting-rna-splicing/" target="_blank" rel="noopener">Akari Therapeutics Announces Strategic Partnership with WuXi XDC</a>, press release dated Apr 6, 2026</li>
+  <li id="fn-7"><a href="https://akaritx.com/2026/07/21/akari-therapeutics-enters-strategic-research-collaboration-with-whitehawk-therapeutics/" target="_blank" rel="noopener">Akari Therapeutics Enters Strategic Research Collaboration with Whitehawk Therapeutics</a>, press release dated Jul 21, 2026</li>
+  <li id="fn-8"><a href="https://akaritx.com/2026/05/12/akari-therapeutics-secures-key-european-patent-for-its-novel-rna-splicing-modulator-adc-payload-strengthening-global-ip-estate-for-all-major-global-markets/" target="_blank" rel="noopener">Akari Therapeutics Secures Key European Patent</a> (European Patent No. 3684773B1, &ldquo;Thailanstatin Analogs&rdquo;), press release dated May 12, 2026</li>
+  <li id="fn-9"><a href="https://akaritx.com/2026/04/27/akari-therapeutics-secures-australian-patent-approval-further-expanding-global-protection-of-its-proprietary-ph1-rna-splicing-modulator-adc-payload/" target="_blank" rel="noopener">Akari Therapeutics Secures Australian Patent Approval</a> (Application No. 2024201765 accepted), press release dated Apr 27, 2026</li>
+  <li id="fn-10"><a href="https://akaritx.com/2026/07/07/akari-therapeutics-appoints-former-aacr-president-andrenowned-oncology-drug-development-leader-patricia-lorusso-d-o-to-scientific-advisory-board/" target="_blank" rel="noopener">Akari Therapeutics Appoints Former AACR President Patricia LoRusso, D.O., to Scientific Advisory Board</a>, press release dated Jul 7, 2026</li>
+  <li id="fn-11"><a href="https://akaritx.com/2026/10/13/akari-therapeutics-appoints-accomplished-oncology-and-adc-deal-executive-vatnak-vat-ho-as-chief-business-officer-to-drive-strategic-growth-and-partnering/" target="_blank" rel="noopener">Akari Therapeutics Appoints Vatnak Vat-Ho as Chief Business Officer</a>, press release dated Oct 13, 2026</li>
+  <li id="fn-12"><a href="https://akaritx.com/2026/06/29/akari-therapeutics-completes-previously-announced-pipe-strengthening-balance-sheet-ahead-of-potential-key-clinical-and-regulatory-milestones/" target="_blank" rel="noopener">Akari Therapeutics Completes Previously Announced PIPE</a>, press release dated Jun 29, 2026</li>
+</ol>
+<p class="method">Images: the ADC schematic and mechanism illustration are cropped from Akari's SITC 2025 e-poster; the photograph of Abizer Gaslightwala is cropped from the company's CEO Corner graphic on akaritx.com. The splicing diagram is an original schematic for illustration. This page shows no share price.</p>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Akari Therapeutics investor relations website. It is not affiliated with, endorsed by, or maintained by Akari Therapeutics, Plc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://investor.akaritx.com/">investor.akaritx.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital when and as needed and to continue as a going concern, which its Form 10-Q for the quarter ended September 30, 2026 says is subject to substantial doubt, with existing cash expected to fund operations into the first quarter of 2027; the timing of IND-enabling work, the GLP toxicology study, an IND filing and a Phase 1 trial of AKTX-101, which the company plans for mid-2027 subject to obtaining additional financing; whether results in preclinical models, including those comparing AKTX-101 with approved ADCs, are repeated in people; reliance on third parties including WuXi Biologics/XDC for manufacturing; the outcome of the Whitehawk research collaboration; continued listing of its ADSs on the Nasdaq Capital Market, including the minimum bid price requirement; dilution from equity financings and warrant exercises; competition; and the company's ability to obtain and protect its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Akari Therapeutics' quarterly report on Form 10-Q for the quarter ended September 30, 2026, its annual report on Form 10-K for 2025, its Form 8-K reports including the third quarter results release, the corporate presentation dated November 2026 and press releases through November 12, 2026, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
